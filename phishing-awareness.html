@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phishing Awareness & Detection</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f4f6f9;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.card {
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+    background-color: white;
+}
+
+.fake {
+    border: 3px solid red;
+}
+
+.real {
+    border: 3px solid green;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button {
+    padding: 8px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔍 Phishing Awareness Demo</h1>
+<p>Identify which website is phishing.</p>
+
+<div class="container">
+
+    <!-- Fake Phishing Page -->
+    <div class="card fake">
+        <h3>⚠ Website A</h3>
+        <p><b>URL:</b> http://g00gle-security.com</p>
+        <input type="text" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="checkAnswer('fake')">This is Phishing</button>
+    </div>
+
+    <!-- Real Secure Page -->
+    <div class="card real">
+        <h3>🔒 Website B</h3>
+        <p><b>URL:</b> https://accounts.google.com</p>
+        <input type="text" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="checkAnswer('real')">This is Phishing</button>
+    </div>
+
+</div>
+
+<div id="result"></div>
+
+<script>
+function checkAnswer(choice) {
+    let result = document.getElementById("result");
+
+    if(choice === "fake") {
+        result.innerHTML = "✅ Correct! Website A is phishing.<br><br>" +
+        "Reasons:<br>" +
+        "- Uses HTTP (Not Secure)<br>" +
+        "- Fake domain (g00gle instead of google)<br>" +
+        "- Suspicious security wording<br><br>" +
+        "Always check URL carefully!";
+        result.style.color = "green";
+    } else {
+        result.innerHTML = "❌ Incorrect! Website B is legitimate.<br><br>" +
+        "It uses HTTPS and correct domain name.";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
